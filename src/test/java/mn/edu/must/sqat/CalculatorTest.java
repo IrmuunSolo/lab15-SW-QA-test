@@ -100,4 +100,19 @@ class CalculatorTest {
     void divideAtLowerBound() {
         assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, 1));
     }
+
+    @Test
+    void percentOfQuarter() {
+        assertEquals(25.0, calc.percentOf(1, 4), 1e-9);
+    }
+
+    @Test
+    void percentOfFractionalResult() {
+        assertEquals(12.5, calc.percentOf(1, 8), 1e-9);
+    }
+
+    @Test
+    void percentOfZeroDenominatorReturnsZero() {
+        assertEquals(0.0, calc.percentOf(5, 0), 1e-9);
+    }
 }
