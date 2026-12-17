@@ -80,4 +80,24 @@ class CalculatorTest {
                 IllegalArgumentException.class, () -> calc.divide(10, 0));
         assertEquals("0-д хуваах боломжгүй", error.getMessage());
     }
+
+    @Test
+    void divideNegativeDivisor() {
+        assertEquals(-3, calc.divide(7, -2));
+    }
+
+    @Test
+    void divideTwoNegatives() {
+        assertEquals(3, calc.divide(-7, -2));
+    }
+
+    @Test
+    void multiplyAtUpperBound() {
+        assertEquals(Integer.MAX_VALUE, calc.multiply(Integer.MAX_VALUE, 1));
+    }
+
+    @Test
+    void divideAtLowerBound() {
+        assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, 1));
+    }
 }
